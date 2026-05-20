@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BusEasy | Premium Bus Reservation System</title>
+  <meta name="description" content="Experience premium inter-city bus booking with BusEasy. Fully interactive seat selections, dynamic pricing, live ticket tracking, and immediate support.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Premium Glassmorphic Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo" id="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M4 16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v8zm2-8h12v4H6V8zm0 6h12v2H6v-2zM9.5 8.5h1v1h-1v-1zm4 0h1v1h-1v-1z"/>
+        </svg>
+        BusEasy
+      </div>
+      <nav id="main-nav">
+        <a class="nav-link active" data-view="home">Home</a>
+        <a class="nav-link" data-view="contact">Contact Us</a>
+        <a class="nav-link" id="nav-my-bookings" style="display: none;" data-view="user-dashboard">My Bookings</a>
+        <button class="nav-btn btn-outline" id="nav-login-btn">Sign In</button>
+        <button class="nav-btn btn-primary" id="nav-admin-btn">Admin Portal</button>
+        <div class="flex-gap-1" id="nav-user-profile" style="display: none;">
+          <span id="nav-user-name" style="font-weight: 600; color: var(--secondary);">Passenger</span>
+          <button class="nav-btn btn-outline" id="nav-logout-btn" style="padding: 0.3rem 0.7rem; font-size: 0.85rem;">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== PASSENGER SIDE VIEWS ==================== -->
+
+  <!-- View 1: Home Landing Page -->
+  <main id="view-home" class="view-section active">
+    <div class="hero-section">
+      <h1 class="hero-title">Your Gateway to Seamless Journeys</h1>
+      <p class="hero-subtitle">Book premium AC sleeper buses, select your preferred seats, and manage bookings instantly with BusEasy cyber booking portal.</p>
+      
+      <div class="search-widget glass-panel">
+        <div class="search-grid">
+          <div class="form-group">
+            <label for="search-from">From</label>
+            <input type="text" id="search-from" class="input-style" placeholder="Departure City" autocomplete="off">
+            <div id="from-autocomplete" class="autocomplete-list" style="display: none;"></div>
+          </div>
+          <div class="form-group">
+            <label for="search-to">To</label>
+            <input type="text" id="search-to" class="input-style" placeholder="Destination City" autocomplete="off">
+            <div id="to-autocomplete" class="autocomplete-list" style="display: none;"></div>
+          </div>
+          <div class="form-group">
+            <label for="search-date">Journey Date</label>
+            <input type="date" id="search-date" class="input-style">
+          </div>
+          <div class="form-group">
+            <label for="search-passengers">Passengers</label>
+            <select id="search-passengers" class="input-style">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary w-full" id="search-buses-btn" style="padding: 1rem; font-size: 1.1rem; border-radius: 8px;">
+          Find Matching Fleet
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Promo codes banner -->
+    <div class="mt-2">
+      <h2 class="section-title">Active Super Offers</h2>
+      <div class="offers-grid">
+        <div class="glass-card offer-card">
+          <h3>Flat 15% Off</h3>
+          <p>Get instant discount on inter-state travel booked today.</p>
+          <div class="offer-code">EASY15</div>
+        </div>
+        <div class="glass-card offer-card" style="border-left-color: var(--success);">
+          <h3>First Ride Free</h3>
+          <p>Sign up now and get up to ₹1,000 back on your first premium journey.</p>
+          <div class="offer-code">FIRSTFREE</div>
+        </div>
+        <div class="glass-card offer-card" style="border-left-color: var(--primary);">
+          <h3>Midnight Sleeper Deal</h3>
+          <p>Special discounts for buses departing after 10:00 PM.</p>
+          <div class="offer-code">MIDNIGHT20</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Company statistics -->
+    <div class="mt-2 text-center" style="margin-top: 4rem;">
+      <h2 class="section-title">Why Travel With BusEasy?</h2>
+      <div class="offers-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 1rem;">
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3 style="font-size: 2.5rem; color: var(--primary);">500k+</h3>
+          <p style="color: var(--text-muted);">Happy Customers</p>
+        </div>
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3 style="font-size: 2.5rem; color: var(--secondary);">120+</h3>
+          <p style="color: var(--text-muted);">Premium Routes</p>
+        </div>
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3 style="font-size: 2.5rem; color: var(--success);">4.8/5</h3>
+          <p style="color: var(--text-muted);">Passenger Reviews</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- View 2: Search Results Page -->
+  <main id="view-search-results" class="view-section">
+    <div class="flex-between" style="margin-bottom: 2rem;">
+      <div>
+        <h2 id="results-headline">Available Fleet</h2>
+        <p id="results-date" style="color: var(--text-muted); font-size: 0.95rem;">Journeys departing on --/--/----</p>
+      </div>
+      <button class="btn-outline" id="back-to-search-btn">Modify Search</button>
+    </div>
+
+    <div class="search-container-layout">
+      <!-- Advanced filter Sidebar -->
+      <aside class="filter-sidebar glass-panel">
+        <h3 style="margin-bottom: 1rem;">Refine Search</h3>
+        
+        <div class="filter-section">
+          <h4>Bus Class</h4>
+          <label class="filter-option">
+            <input type="checkbox" id="filter-ac" checked> AC Service
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" id="filter-non-ac" checked> Non-AC Service
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h4>Bus Layout</h4>
+          <label class="filter-option">
+            <input type="checkbox" id="filter-sleeper" checked> Sleeper Coach
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" id="filter-seater" checked> Seater Coach
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h4>Departure Time</h4>
+          <label class="filter-option">
+            <input type="checkbox" id="filter-time-morning" checked> Morning (6 AM - 12 PM)
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" id="filter-time-afternoon" checked> Afternoon (12 PM - 6 PM)
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" id="filter-time-evening" checked> Night (6 PM - 6 AM)
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h4>Price Limit</h4>
+          <div class="price-range-group">
+            <input type="range" id="filter-price-slider" class="price-slider" min="300" max="2500" value="2500">
+            <div class="price-labels">
+              <span>₹300</span>
+              <span id="price-slider-val" style="font-weight: 700; color: var(--primary);">₹2500</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary w-full" id="apply-filters-btn" style="padding: 0.6rem;">Apply Filters</button>
+      </aside>
+
+      <!-- Search results list -->
+      <section style="flex: 1;">
+        <!-- Sorting Tabs -->
+        <div class="flex-gap-1" style="margin-bottom: 1.5rem; justify-content: flex-end;">
+          <span style="font-size: 0.9rem; color: var(--text-muted);">Sort By:</span>
+          <button class="nav-btn btn-outline active" id="sort-price-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Price (Low to High)</button>
+          <button class="nav-btn btn-outline" id="sort-time-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Departure Time</button>
+        </div>
+
+        <div class="bus-list-wrapper" id="bus-results-list">
+          <!-- Dynamic Bus Cards injected here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- View 3: Seat Selection & Passenger details wizard -->
+  <main id="view-booking-wizard" class="view-section">
+    <div class="flex-between" style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 1rem;">
+      <div>
+        <h2 id="wizard-bus-name">Hyper S-Class 101</h2>
+        <p id="wizard-route-info" style="color: var(--text-muted);">Delhi ↔ Mumbai | AC Sleeper</p>
+      </div>
+      <button class="btn-outline" id="back-to-results-btn">Back to Results</button>
+    </div>
+
+    <div class="booking-wizard-wrapper">
+      <!-- Seat Map Grid -->
+      <section class="seat-selection-container glass-panel">
+        <h3 class="text-center" style="margin-bottom: 1.5rem;">Select Preferred Seats</h3>
+        <div class="deck-container" id="deck-wrapper">
+          <!-- Decks will be rendered here dynamically based on Sleeper or Seater layouts -->
+        </div>
+
+        <div class="seat-legend">
+          <div class="legend-item"><span class="legend-color available"></span> Available</div>
+          <div class="legend-item"><span class="legend-color selected"></span> Selected</div>
+          <div class="legend-item"><span class="legend-color booked"></span> Booked</div>
+          <div class="legend-item"><span class="legend-color female-booked"></span> Reserved (Female)</div>
+        </div>
+      </section>
+
+      <!-- Checkout summary details -->
+      <section class="checkout-summary-container">
+        <div class="checkout-panel glass-panel">
+          <h3 style="margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Checkout Summary</h3>
+          <div class="summary-list">
+            <div class="summary-item">
+              <span>Date</span>
+              <span id="summary-date">--/--/----</span>
+            </div>
+            <div class="summary-item">
+              <span>Departure</span>
+              <span id="summary-time">--:--</span>
+            </div>
+            <div class="summary-item">
+              <span>Selected Seats</span>
+              <span id="summary-selected-seats" style="color: var(--secondary);">None</span>
+            </div>
+            <div class="summary-item">
+              <span>Base Fare (Per Seat)</span>
+              <span id="summary-base-fare">₹0.00</span>
+            </div>
+            <div class="summary-item">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-item" style="border-top: 1px dashed var(--border-glass); padding-top: 0.8rem; margin-top: 0.5rem;">
+              <span style="display: flex; align-items: center; gap: 0.5rem;">
+                Promo Code
+              </span>
+              <div class="flex-gap-1">
+                <input type="text" id="promo-input" class="input-style" placeholder="CODE" style="padding: 0.3rem 0.6rem; width: 100px; font-size: 0.85rem; text-transform: uppercase;">
+                <button class="btn-outline" id="apply-promo-btn" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Apply</button>
+              </div>
+            </div>
+            <div class="summary-item" id="promo-status-msg" style="display: none; justify-content: flex-end; font-size: 0.8rem;">
+              <!-- Promo message status -->
+            </div>
+          </div>
+
+          <div class="summary-total">
+            <span>Total Payable</span>
+            <span id="summary-total-fare">₹0.00</span>
+          </div>
+
+          <button class="btn-primary w-full mt-2" id="proceed-to-passenger-btn" style="padding: 0.8rem; font-size: 1.05rem;" disabled>
+            Proceed to Passenger Details
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- View 4: Passenger Info Form Page -->
+  <main id="view-passenger-details" class="view-section">
+    <div class="flex-between" style="margin-bottom: 2rem;">
+      <h2>Passenger Declarations</h2>
+      <button class="btn-outline" id="back-to-seats-btn">Back to Seats</button>
+    </div>
+
+    <div style="max-width: 700px; margin: 0 auto;">
+      <form class="glass-panel" id="passenger-forms-container" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+        <!-- Forms dynamically generated by app.js based on seat counts -->
+      </form>
+      
+      <div class="flex-between mt-2">
+        <div style="font-size: 0.85rem; color: var(--text-muted);">
+          Please ensure passenger details match legal identification documents.
+        </div>
+        <button class="btn-primary" id="passenger-submit-btn" style="padding: 0.8rem 2rem;">
+          Proceed to Secure Payment
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- View 5: Payment Page -->
+  <main id="view-payment" class="view-section">
+    <h2 class="text-center" style="margin-bottom: 2rem;">Secure Payment Gateway</h2>
+
+    <div class="booking-wizard-wrapper" style="max-width: 900px; margin: 0 auto;">
+      <!-- Interactive Card & Payment Selector -->
+      <section class="glass-panel" style="padding: 2rem;">
+        <h3 style="margin-bottom: 1.2rem;">Select Payment Method</h3>
+        <div class="payment-methods-grid">
+          <div class="payment-tab active" data-method="card">
+            <h4>Credit/Debit</h4>
+          </div>
+          <div class="payment-tab" data-method="upi">
+            <h4>UPI Portal</h4>
+          </div>
+          <div class="payment-tab" data-method="wallet">
+            <h4>Digital Wallet</h4>
+          </div>
+        </div>
+
+        <!-- Method Panel 1: Card Simulation -->
+        <div class="payment-panel active" id="pay-panel-card">
+          <div class="card-visual-wrapper" id="card-flipper">
+            <div class="credit-card-visual">
+              <div class="card-face front">
+                <div class="flex-between">
+                  <div class="card-chip"></div>
+                  <span style="font-style: italic; font-weight: 700;">BUSEASYPAY</span>
+                </div>
+                <div class="card-number-display" id="card-vis-number">•••• •••• •••• ••••</div>
+                <div class="card-footer-visual">
+                  <div>
+                    <div style="font-size: 0.55rem; color: var(--text-muted); text-transform: uppercase;">Card Holder</div>
+                    <div id="card-vis-name" style="font-weight: 600;">PASSENGER NAME</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.55rem; color: var(--text-muted); text-transform: uppercase;">Expires</div>
+                    <div id="card-vis-expiry" style="font-weight: 600;">MM/YY</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-face back">
+                <div class="card-stripe"></div>
+                <div class="card-cvv-stripe" id="card-vis-cvv">•••</div>
+                <div style="font-size: 0.6rem; text-align: center; margin-top: 15px; color: var(--text-muted);">
+                  Authorized Signature. Not transferable.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="card-pay-form" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+            <div class="form-group">
+              <label for="pay-card-number">Card Number</label>
+              <input type="text" id="pay-card-number" class="input-style" placeholder="4111 2222 3333 4444" maxlength="19" required>
+            </div>
+            <div class="form-group">
+              <label for="pay-card-name">Cardholder Name</label>
+              <input type="text" id="pay-card-name" class="input-style" placeholder="Full Name" required>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="pay-card-expiry">Expiry Date</label>
+                <input type="text" id="pay-card-expiry" class="input-style" placeholder="MM/YY" maxlength="5" required>
+              </div>
+              <div class="form-group">
+                <label for="pay-card-cvv">CVV</label>
+                <input type="password" id="pay-card-cvv" class="input-style" placeholder="123" maxlength="3" required>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Method Panel 2: UPI QR Scanner -->
+        <div class="payment-panel" id="pay-panel-upi">
+          <p class="text-center" style="color: var(--text-muted); font-size: 0.9rem;">
+            Scan this secure dynamic QR code using GPay, PhonePe, or BHIM app to complete transaction.
+          </p>
+          <div class="upi-qrcode-container">
+            <div class="qrcode-box"></div>
+            <div class="timer-tag" id="upi-timer">Expires in: 10:00</div>
+          </div>
+          <div class="form-group" style="max-width: 300px; margin: 0 auto 1.5rem;">
+            <label for="pay-upi-id" style="text-align: center;">Or Enter UPI Handle</label>
+            <input type="text" id="pay-upi-id" class="input-style text-center" placeholder="passenger@upi">
+          </div>
+        </div>
+
+        <!-- Method Panel 3: Digital Wallet -->
+        <div class="payment-panel" id="pay-panel-wallet">
+          <h4 style="margin-bottom: 0.8rem;">Select Digital Wallet</h4>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.8rem;">
+            <label class="filter-option" style="padding: 0.6rem; border: 1px solid var(--border-glass); border-radius: 8px;">
+              <input type="radio" name="pay-wallet" value="AetherWallet" checked> BusEasy Wallet (Balance: ₹12,000)
+            </label>
+            <label class="filter-option" style="padding: 0.6rem; border: 1px solid var(--border-glass); border-radius: 8px;">
+              <input type="radio" name="pay-wallet" value="PayPal"> PayPal Digital
+            </label>
+            <label class="filter-option" style="padding: 0.6rem; border: 1px solid var(--border-glass); border-radius: 8px;">
+              <input type="radio" name="pay-wallet" value="ApplePay"> Apple Pay Premium
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pay Invoice Card -->
+      <section class="checkout-summary-container">
+        <div class="checkout-panel glass-panel" style="border-top: 4px solid var(--primary);">
+          <h3 style="margin-bottom: 1rem;">Payment Summary</h3>
+          <div class="summary-list" style="margin-bottom: 1.5rem;">
+            <div class="summary-item">
+              <span>Bus Fleet</span>
+              <span id="pay-bus-name">Hyper S-Class 101</span>
+            </div>
+            <div class="summary-item">
+              <span>Seat Count</span>
+              <span id="pay-seat-count">2 Seats</span>
+            </div>
+            <div class="summary-item">
+              <span>Convenience Charge</span>
+              <span>₹50.00</span>
+            </div>
+            <div class="summary-item">
+              <span>Applied Discount</span>
+              <span id="pay-discount" style="color: var(--success);">₹0.00</span>
+            </div>
+          </div>
+          
+          <div class="summary-total" style="margin-bottom: 1.5rem;">
+            <span>Grand Total</span>
+            <span id="pay-grand-total" style="color: var(--secondary);">₹0.00</span>
+          </div>
+
+          <button class="btn-success w-full" id="complete-payment-btn" style="padding: 1rem; font-size: 1.1rem;">
+            Authorize & Pay
+          </button>
+          
+          <div class="text-center" style="margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted);">
+            🔐 SSL Encrypted Connection. By paying, you agree to our booking terms.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- View 6: Confirmation Receipt / Ticket Page -->
+  <main id="view-ticket-confirmation" class="view-section">
+    <div class="receipt-wrapper glass-panel" style="border: 1px solid var(--success-glow); background: rgba(16, 185, 129, 0.05); text-align: center;">
+      <svg viewBox="0 0 24 24" style="width: 60px; height: 60px; fill: var(--success); margin: 0 auto 1rem;">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+      <h2 style="color: var(--success); font-family: var(--font-display); font-size: 2rem;">Booking Confirmed!</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Your transaction has been processed. Have a wonderful journey!</p>
+
+      <div class="flex-between" style="border-top: 1px dashed var(--border-glass); border-bottom: 1px dashed var(--border-glass); padding: 1rem 0;">
+        <span>PNR Code</span>
+        <span class="ticket-pnr-badge" id="receipt-pnr">BUSE893012</span>
+      </div>
+
+      <div class="ticket-grid">
+        <div class="ticket-field text-center">
+          <label>Bus Code</label>
+          <p id="receipt-bus-name">Hyper S-Class 101</p>
+        </div>
+        <div class="ticket-field text-center">
+          <label>Route</label>
+          <p id="receipt-route">Delhi ↔ Mumbai</p>
+        </div>
+        <div class="ticket-field text-center">
+          <label>Journey Date</label>
+          <p id="receipt-date">2026-05-24</p>
+        </div>
+        <div class="ticket-field text-center">
+          <label>Time</label>
+          <p id="receipt-time">10:00 PM</p>
+        </div>
+        <div class="ticket-field text-center">
+          <label>Seats Reserved</label>
+          <p id="receipt-seats" style="color: var(--primary);">L14, L15</p>
+        </div>
+        <div class="ticket-field text-center">
+          <label>Passengers</label>
+          <p id="receipt-passenger-names">Passenger One, Passenger Two</p>
+        </div>
+      </div>
+
+      <div class="qr-code-holder" id="receipt-qr"></div>
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; margin-bottom: 2rem;">Show this QR during boarding</p>
+
+      <div class="flex-gap-1" style="justify-content: center;">
+        <button class="btn-primary" id="download-ticket-pdf" style="padding: 0.6rem 1.5rem;">
+          Download PDF / Print
+        </button>
+        <button class="btn-outline" id="go-to-dashboard-btn" style="padding: 0.6rem 1.5rem;">
+          Manage Bookings
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- View 7: Contact Us / Support Page -->
+  <main id="view-contact" class="view-section">
+    <div class="grid-2" style="grid-template-columns: 1fr 1.2fr;">
+      <section class="glass-panel" style="padding: 2.5rem;">
+        <h2 class="section-title">Get in Touch</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; margin-top: 0.5rem;">
+          Have issues with your ticket, payment, or feedback? Send us a ticket and our 24/7 client relations staff will resolve it.
+        </p>
+
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+          <div class="form-group">
+            <label for="contact-name">Full Name</label>
+            <input type="text" id="contact-name" class="input-style" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" class="input-style" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Issue Category</label>
+            <select id="contact-subject" class="input-style">
+              <option value="Booking Inquiry">Booking Inquiry</option>
+              <option value="Refund Request">Refund Request</option>
+              <option value="Technical Error">Technical Support</option>
+              <option value="General Feedback">General Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Complaint Details</label>
+            <textarea id="contact-message" class="input-style" rows="4" placeholder="Briefly describe your request..." required style="resize: vertical; font-family: var(--font-body);"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Submit Ticket</button>
+        </form>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3>Emergency helpline</h3>
+          <p style="color: var(--text-muted); margin-top: 0.5rem;">For immediate bus coordinates or delays, call our direct numbers:</p>
+          <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 0.8rem;">
+            📞 +1 (800) 555-0920
+          </div>
+          <div style="font-size: 1rem; color: var(--text-muted); margin-top: 0.2rem;">
+            📧 support@buseasy.com
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3>Frequently Answered Questions</h3>
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            <div>
+              <h5 style="color: var(--text-bright);">How do I cancel my tickets?</h5>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Go to "My Bookings" in your dashboard, click "Cancel Ticket". Refunds are processed inside 24 hours.
+              </p>
+            </div>
+            <div>
+              <h5 style="color: var(--text-bright);">Can I choose a female-only adjacent seat?</h5>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Yes! Our seat layout highlights female-reserved seats. Genders are verified during details submission.
+              </p>
+            </div>
+            <div>
+              <h5 style="color: var(--text-bright);">What is the luggage allowance?</h5>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Each passenger is permitted up to 25kg of cargo in the hold, and one hand luggage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- View 8: User Dashboard & Profile Manager -->
+  <main id="view-user-dashboard" class="view-section">
+    <div class="dashboard-layout">
+      <!-- Sidebar Control Tabs -->
+      <aside class="dashboard-sidebar glass-panel" style="padding: 1.5rem;">
+        <div class="text-center" style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 1rem;">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); margin: 0 auto 0.8rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800;">U</div>
+          <h3 id="db-profile-name">User Account</h3>
+          <span style="font-size: 0.75rem; color: var(--text-muted);" id="db-profile-email">user@email.com</span>
+        </div>
+        <div class="sidebar-tab active" data-db-tab="bookings">Upcoming Journeys</div>
+        <div class="sidebar-tab" data-db-tab="profile">Edit Profile</div>
+        <div class="sidebar-tab" data-db-tab="passengers">Saved Passengers</div>
+        <div class="sidebar-tab" data-db-tab="complaints">Support & Complaints</div>
+      </aside>
+
+      <!-- Main Dashboard display screen -->
+      <section class="glass-panel" style="padding: 2.5rem; min-height: 400px;">
+        
+        <!-- Tab 1: Bookings list -->
+        <div class="db-view active" id="db-view-bookings">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Journey Manifest</h3>
+          <div id="db-bookings-list" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Dynamic Tickets -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Profile Details -->
+        <div class="db-view" id="db-view-profile">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Personal Details</h3>
+          <form id="db-profile-form" style="display: flex; flex-direction: column; gap: 1.2rem; max-width: 500px;">
+            <div class="form-group">
+              <label for="db-user-fullname">Full Name</label>
+              <input type="text" id="db-user-fullname" class="input-style" value="BusEasy Passenger">
+            </div>
+            <div class="form-group">
+              <label for="db-user-mobile">Mobile Number</label>
+              <input type="text" id="db-user-mobile" class="input-style" value="+91 9988776655">
+            </div>
+            <div class="form-group">
+              <label for="db-user-newpassword">Change Password</label>
+              <input type="password" id="db-user-newpassword" class="input-style" placeholder="Leave empty to retain old password">
+            </div>
+            <button type="submit" class="btn-primary" style="padding: 0.8rem; margin-top: 0.5rem;">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Saved Passengers -->
+        <div class="db-view" id="db-view-passengers">
+          <div class="flex-between" style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">
+            <h3>Saved Passengers</h3>
+            <button class="btn-outline" id="add-saved-passenger-btn" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;">+ Add Passenger</button>
+          </div>
+          <div id="saved-passengers-container" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <!-- Passenger pills injected here -->
+          </div>
+        </div>
+
+        <!-- Tab 4: Complaints panel -->
+        <div class="db-view" id="db-view-complaints">
+          <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Support Tickets Log</h3>
+          <div id="user-complaints-list" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+            <!-- Dynamic user complaints list -->
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+
+  <!-- ==================== ADMIN SIDE VIEWS ==================== -->
+
+  <main id="view-admin-dashboard" class="view-section" style="max-width: 100%; padding: 0;">
+    <div class="admin-wrapper">
+      
+      <!-- Admin Sidebar Navigation -->
+      <aside class="admin-sidebar">
+        <div class="text-center" style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 1rem;">
+          <h3 style="color: var(--primary);">System Control</h3>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Logged in as Admin</span>
+        </div>
+        <div class="sidebar-tab active" data-admin-tab="analytics">KPI & Reports</div>
+        <div class="sidebar-tab" data-admin-tab="buses">Bus Management</div>
+        <div class="sidebar-tab" data-admin-tab="routes">Route Control</div>
+        <div class="sidebar-tab" data-admin-tab="schedules">Schedule Planner</div>
+        <div class="sidebar-tab" data-admin-tab="bookings">Bookings Manifest</div>
+        <div class="sidebar-tab" data-admin-tab="users">Customer Ledger</div>
+        <div class="sidebar-tab" data-admin-tab="complaints">Complaint Center</div>
+        <button class="btn-danger w-full mt-2" id="admin-exit-btn" style="padding: 0.6rem; font-size: 0.9rem;">Exit Portal</button>
+      </aside>
+
+      <!-- Admin View Viewport -->
+      <section class="admin-content">
+        
+        <!-- Tab 1: KPI Analytics -->
+        <div class="admin-db-view active" id="admin-view-analytics">
+          <h2 style="margin-bottom: 1.5rem;">Analytical Overview</h2>
+          <div class="kpi-grid">
+            <div class="glass-panel kpi-card purple">
+              <span style="color: var(--text-muted); font-size: 0.85rem;">Total Bookings</span>
+              <div class="kpi-val" id="kpi-bookings">1,240</div>
+            </div>
+            <div class="glass-panel kpi-card indigo">
+              <span style="color: var(--text-muted); font-size: 0.85rem;">Total Revenue</span>
+              <div class="kpi-val" id="kpi-revenue">₹15,420</div>
+            </div>
+            <div class="glass-panel kpi-card emerald">
+              <span style="color: var(--text-muted); font-size: 0.85rem;">Active Fleet</span>
+              <div class="kpi-val" id="kpi-fleet">24 Buses</div>
+            </div>
+            <div class="glass-panel kpi-card amber">
+              <span style="color: var(--text-muted); font-size: 0.85rem;">Support Tickets</span>
+              <div class="kpi-val" id="kpi-complaints">3 Pending</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="glass-panel chart-panel">
+              <h3>Revenue Performance (Weekly)</h3>
+              <div class="bar-chart-container">
+                <div class="bar-wrapper">
+                  <div class="bar-pillar" style="height: 120px;" data-value="₹1,200"></div>
+                  <span class="bar-label">Mon</span>
+                </div>
+                <div class="bar-wrapper">
+                  <div class="bar-pillar" style="height: 140px;" data-value="₹1,450"></div>
+                  <span class="bar-label">Tue</span>
+                </div>
+                <div class="bar-wrapper">
+                  <div class="bar-pillar" style="height: 180px;" data-value="₹2,100"></div>
+                  <span class="bar-label">Wed</span>
+                </div>
+                <div class="bar-wrapper">
+                  <div class="bar-pillar" style="height: 150px;" data-value="₹1,600"></div>
+                  <span class="bar-label">Thu</span>
+                </div>
+                <div class="bar-wrapper">
+                  <div class="bar-pillar" style="height: 195px;" data-value="₹2,400"></div>
+                  <span class="bar-label">Fri</span>
+                </div>
+                <div class="bar-wrapper">
+                  <div class="bar-pillar" style="height: 230px;" data-value="₹3,100"></div>
+                  <span class="bar-label">Sat</span>
+                </div>
+                <div class="bar-wrapper">
+                  <div class="bar-pillar" style="height: 250px;" data-value="₹3,570"></div>
+                  <span class="bar-label">Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel chart-panel">
+              <h3>Fleet Occupancy Meter</h3>
+              <div class="circle-progress-chart">
+                <div class="circle-ring">
+                  <svg width="120" height="120">
+                    <circle class="circle-bg" cx="60" cy="60" r="54"></circle>
+                    <circle class="circle-fill" id="occupancy-fill" cx="60" cy="60" r="54"></circle>
+                  </svg>
+                  <div class="circle-text" id="occupancy-percent">76%</div>
+                </div>
+                <div>
+                  <h4 style="color: var(--success);">Optimal Occupancy</h4>
+                  <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; max-width: 180px;">
+                    Average passenger fill rate across active schedules is at 76%, indicating steady booking momentum.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report downloader -->
+          <div class="glass-panel" style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h3>Generate System Reports</h3>
+              <p style="color: var(--text-muted); font-size: 0.85rem;">Download complete records for audits, taxes, or logistics planning.</p>
+            </div>
+            <div class="flex-gap-1">
+              <button class="btn-outline" id="download-report-occupancy">Occupancy Audit</button>
+              <button class="btn-primary" id="download-report-revenue">Revenue Ledger</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Bus Management -->
+        <div class="admin-db-view" id="admin-view-buses">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <h2>Bus Fleet Directory</h2>
+            <button class="btn-primary" id="admin-add-bus-btn">+ Add Fleet Bus</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Bus ID</th>
+                  <th>Name</th>
+                  <th>Coach Class</th>
+                  <th>Total Seats</th>
+                  <th>Base Fare (₹)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bus-table-body">
+                <!-- Buses rows injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Route Control -->
+        <div class="admin-db-view" id="admin-view-routes">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <h2>Route Scheduling System</h2>
+            <button class="btn-primary" id="admin-add-route-btn">+ New Route Path</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Route ID</th>
+                  <th>Source City</th>
+                  <th>Destination City</th>
+                  <th>Distance</th>
+                  <th>Duration</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-route-table-body">
+                <!-- Routes injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Schedule Planner -->
+        <div class="admin-db-view" id="admin-view-schedules">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <h2>Trip Schedule Manifest</h2>
+            <button class="btn-primary" id="admin-add-schedule-btn">+ Set New Schedule</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Schedule ID</th>
+                  <th>Bus Fleet</th>
+                  <th>Route Path</th>
+                  <th>Departure</th>
+                  <th>Arrival</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-schedule-table-body">
+                <!-- Schedules injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 5: Booking Manifest -->
+        <div class="admin-db-view" id="admin-view-bookings">
+          <h2>Master Bookings Manifest</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Complete log of passenger seat reservations, transactions, and status codes.</p>
+          <div class="data-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>PNR</th>
+                  <th>User ID</th>
+                  <th>Schedule ID</th>
+                  <th>Seats</th>
+                  <th>Paid (₹)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-booking-table-body">
+                <!-- Bookings log injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 6: Customer Ledger -->
+        <div class="admin-db-view" id="admin-view-users">
+          <h2>Customer Account Ledger</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Manage active passenger profiles, authorization states, and security logs.</p>
+          <div class="data-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Name</th>
+                  <th>Email ID</th>
+                  <th>Phone No</th>
+                  <th>Security State</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table-body">
+                <!-- User rows injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 7: Support & Complaint Resolution Center -->
+        <div class="admin-db-view" id="admin-view-complaints">
+          <h2>Customer Complaints Log</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Review passenger complaints, formulate replies, and update support tickets.</p>
+          <div class="data-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>User Email</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-complaints-table-body">
+                <!-- Complaint tickets injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+
+  <!-- ==================== PASSENGER AUTHENTICATION MODALS ==================== -->
+
+  <!-- Modal 1: Sign In -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="modal-content glass-panel">
+      <span class="modal-close" data-modal="login">&times;</span>
+      <h2 class="text-center" style="margin-bottom: 1.5rem;">Passenger Sign In</h2>
+      <form id="login-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <div class="form-group">
+          <label for="login-email">Email ID</label>
+          <input type="email" id="login-email" class="input-style" placeholder="email@domain.com" required>
+        </div>
+        <div class="form-group">
+          <div class="flex-between">
+            <label for="login-password">Password</label>
+            <a style="font-size: 0.8rem; color: var(--primary); cursor: pointer;" id="trigger-forgot-password">Forgot?</a>
+          </div>
+          <input type="password" id="login-password" class="input-style" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Access Account</button>
+      </form>
+      <p class="text-center" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+        New passenger? <a style="color: var(--secondary); cursor: pointer;" id="trigger-register">Create Account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal 2: Sign Up / Registration -->
+  <div class="modal-overlay" id="modal-register">
+    <div class="modal-content glass-panel" style="max-width: 550px;">
+      <span class="modal-close" data-modal="register">&times;</span>
+      <h2 class="text-center" style="margin-bottom: 1.5rem;">Create Passenger Profile</h2>
+      <form id="register-form" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" class="input-style" placeholder="First Last" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email ID</label>
+          <input type="email" id="reg-email" class="input-style" placeholder="email@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-mobile">Mobile Number</label>
+          <input type="text" id="reg-mobile" class="input-style" placeholder="10-digit number" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" class="input-style" placeholder="Min 6 chars" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm Password</label>
+            <input type="password" id="reg-confirm" class="input-style" placeholder="Re-type password" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full style-form-btn" style="padding: 0.8rem;">Initialize Profile</button>
+      </form>
+      <p class="text-center" style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+        Already have a profile? <a style="color: var(--primary); cursor: pointer;" id="trigger-login">Sign In</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal 3: Forgot Password -->
+  <div class="modal-overlay" id="modal-forgot">
+    <div class="modal-content glass-panel">
+      <span class="modal-close" data-modal="forgot">&times;</span>
+      <h2 class="text-center" style="margin-bottom: 1.2rem;">Recover Credentials</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; text-align: center;">
+        Input your registered Email or Mobile. We will broadcast a validation OTP to your screen to trigger a credential reset.
+      </p>
+      
+      <!-- Stage 1 Form -->
+      <form id="forgot-stage-1" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <div class="form-group">
+          <label for="forgot-input">Email ID / Mobile Number</label>
+          <input type="text" id="forgot-input" class="input-style" placeholder="your@email.com or +91..." required>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Broadcast Verification OTP</button>
+      </form>
+
+      <!-- Stage 2 Form (Hidden initially) -->
+      <form id="forgot-stage-2" style="display: none; flex-direction: column; gap: 1.2rem;">
+        <div class="form-group">
+          <label for="forgot-otp">Screen OTP (Check Screen Alert)</label>
+          <input type="text" id="forgot-otp" class="input-style text-center" placeholder="••••••" maxlength="6" required>
+        </div>
+        <div class="form-group">
+          <label for="forgot-new-password">New Password</label>
+          <input type="password" id="forgot-new-password" class="input-style" placeholder="Minimum 6 characters" required>
+        </div>
+        <button type="submit" class="btn-success w-full" style="padding: 0.8rem;">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Secure Admin Login -->
+  <div class="modal-overlay" id="modal-admin-login">
+    <div class="modal-content glass-panel" style="border: 1px solid var(--border-glass-focus);">
+      <span class="modal-close" data-modal="admin-login">&times;</span>
+      <h2 class="text-center" style="margin-bottom: 1.2rem; color: var(--primary);">Secure Admin Entry</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; text-align: center;">
+        Input cryptographic admin credentials to execute system configurations. Seed: <code>admin@buseasy.com</code> / <code>admin123</code>.
+      </p>
+      <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <div class="form-group">
+          <label for="admin-email">Admin ID</label>
+          <input type="email" id="admin-email" class="input-style" placeholder="admin@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Secure Password</label>
+          <input type="password" id="admin-password" class="input-style" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Establish Connection</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== ADMIN CRUD FORM MODALS ==================== -->
+
+  <!-- Modal 5: Add/Edit Bus -->
+  <div class="modal-overlay" id="modal-bus-crud">
+    <div class="modal-content glass-panel">
+      <span class="modal-close" data-modal="bus-crud">&times;</span>
+      <h2 id="bus-modal-title" style="margin-bottom: 1.5rem;">Add Bus Fleet</h2>
+      <form id="bus-crud-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <input type="hidden" id="bus-crud-id">
+        <div class="form-group">
+          <label for="bus-crud-name">Bus Code/Name</label>
+          <input type="text" id="bus-crud-name" class="input-style" placeholder="e.g. Hyper S-Class 101" required>
+        </div>
+        <div class="form-group">
+          <label for="bus-crud-type">Coach Layout & Class</label>
+          <select id="bus-crud-type" class="input-style">
+            <option value="AC Sleeper">AC Sleeper coach</option>
+            <option value="Non-AC Sleeper">Non-AC Sleeper coach</option>
+            <option value="AC Seater">AC Seater coach</option>
+            <option value="Non-AC Seater">Non-AC Seater coach</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bus-crud-seats">Total Seats</label>
+          <input type="number" id="bus-crud-seats" class="input-style" min="10" max="60" value="32" required>
+        </div>
+        <div class="form-group">
+          <label for="bus-crud-fare">Base Ticket Price (₹)</label>
+          <input type="number" id="bus-crud-fare" class="input-style" min="100" max="5000" value="750" required>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Save Bus Config</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Add/Edit Route -->
+  <div class="modal-overlay" id="modal-route-crud">
+    <div class="modal-content glass-panel">
+      <span class="modal-close" data-modal="route-crud">&times;</span>
+      <h2 id="route-modal-title" style="margin-bottom: 1.5rem;">Add Route Details</h2>
+      <form id="route-crud-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <input type="hidden" id="route-crud-id">
+        <div class="form-group">
+          <label for="route-crud-from">Source City</label>
+          <input type="text" id="route-crud-from" class="input-style" placeholder="Delhi" required>
+        </div>
+        <div class="form-group">
+          <label for="route-crud-to">Destination City</label>
+          <input type="text" id="route-crud-to" class="input-style" placeholder="Mumbai" required>
+        </div>
+        <div class="form-group">
+          <label for="route-crud-distance">Distance (km)</label>
+          <input type="number" id="route-crud-distance" class="input-style" min="10" max="5000" placeholder="1400" required>
+        </div>
+        <div class="form-group">
+          <label for="route-crud-duration">Estimated Duration (Hours)</label>
+          <input type="text" id="route-crud-duration" class="input-style" placeholder="e.g. 18h 30m" required>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Save Route Config</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 7: Add/Edit Schedule -->
+  <div class="modal-overlay" id="modal-schedule-crud">
+    <div class="modal-content glass-panel">
+      <span class="modal-close" data-modal="schedule-crud">&times;</span>
+      <h2 id="schedule-modal-title" style="margin-bottom: 1.5rem;">Set Schedule Config</h2>
+      <form id="schedule-crud-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <input type="hidden" id="schedule-crud-id">
+        <div class="form-group">
+          <label for="schedule-crud-bus">Select Fleet Bus</label>
+          <select id="schedule-crud-bus" class="input-style" required></select>
+        </div>
+        <div class="form-group">
+          <label for="schedule-crud-route">Select Route Path</label>
+          <select id="schedule-crud-route" class="input-style" required></select>
+        </div>
+        <div class="form-group">
+          <label for="schedule-crud-date">Journey Date</label>
+          <input type="date" id="schedule-crud-date" class="input-style" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="schedule-crud-departure">Departure Time</label>
+            <input type="time" id="schedule-crud-departure" class="input-style" required>
+          </div>
+          <div class="form-group">
+            <label for="schedule-crud-arrival">Arrival Time</label>
+            <input type="time" id="schedule-crud-arrival" class="input-style" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Save Schedule Config</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 8: Admin Resolve Complaint Message -->
+  <div class="modal-overlay" id="modal-admin-complaint-reply">
+    <div class="modal-content glass-panel">
+      <span class="modal-close" data-modal="admin-complaint-reply">&times;</span>
+      <h2>Resolve Complaint Ticket</h2>
+      <p id="complaint-reply-description" style="font-size: 0.9rem; color: var(--text-muted); margin: 1rem 0;"></p>
+      <form id="complaint-reply-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <input type="hidden" id="complaint-reply-id">
+        <div class="form-group">
+          <label for="complaint-reply-msg">Resolution Message</label>
+          <textarea id="complaint-reply-msg" class="input-style" rows="4" placeholder="Type resolution details and reply to passenger..." required style="resize: vertical; font-family: var(--font-body);"></textarea>
+        </div>
+        <button type="submit" class="btn-success w-full" style="padding: 0.8rem;">Send Reply & Resolve Ticket</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 9: Add Saved Passenger -->
+  <div class="modal-overlay" id="modal-saved-passenger">
+    <div class="modal-content glass-panel">
+      <span class="modal-close" data-modal="saved-passenger">&times;</span>
+      <h2>Add Saved Passenger</h2>
+      <form id="saved-passenger-form" style="display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1.5rem;">
+        <div class="form-group">
+          <label for="sp-name">Passenger Name</label>
+          <input type="text" id="sp-name" class="input-style" placeholder="Full Name" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sp-age">Age</label>
+            <input type="number" id="sp-age" class="input-style" min="1" max="120" required>
+          </div>
+          <div class="form-group">
+            <label for="sp-gender">Gender</label>
+            <select id="sp-gender" class="input-style">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Save Passenger Record</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 10: Feedback & Rating Overlay -->
+  <div class="modal-overlay" id="modal-feedback">
+    <div class="modal-content glass-panel text-center">
+      <span class="modal-close" data-modal="feedback">&times;</span>
+      <h2>How was your journey?</h2>
+      <p style="color: var(--text-muted); margin: 0.5rem 0 1.5rem;">Submit feedback for PNR: <span id="feedback-pnr-title" style="color: var(--secondary); font-weight: 700;"></span></p>
+      
+      <!-- Stars rating selector -->
+      <div class="flex-gap-1" style="justify-content: center; font-size: 2.2rem; margin-bottom: 1.5rem;" id="stars-wrapper">
+        <span class="star-rating" data-star="1" style="cursor: pointer; color: var(--text-muted); transition: color var(--transition-fast);">★</span>
+        <span class="star-rating" data-star="2" style="cursor: pointer; color: var(--text-muted); transition: color var(--transition-fast);">★</span>
+        <span class="star-rating" data-star="3" style="cursor: pointer; color: var(--text-muted); transition: color var(--transition-fast);">★</span>
+        <span class="star-rating" data-star="4" style="cursor: pointer; color: var(--text-muted); transition: color var(--transition-fast);">★</span>
+        <span class="star-rating" data-star="5" style="cursor: pointer; color: var(--text-muted); transition: color var(--transition-fast);">★</span>
+      </div>
+
+      <form id="feedback-submit-form" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <input type="hidden" id="feedback-pnr-val">
+        <input type="hidden" id="feedback-rating-val" value="5">
+        <div class="form-group">
+          <label for="feedback-comments" style="text-align: left;">Comments</label>
+          <textarea id="feedback-comments" class="input-style" rows="3" placeholder="Share your experience (comfort, driver behavior, punctuality)..." style="resize: vertical; font-family: var(--font-body);"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full" style="padding: 0.8rem;">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Global Footer -->
+  <footer style="margin-top: auto; padding: 2rem; border-top: 1px solid var(--border-glass); background: rgba(11, 15, 25, 0.9); font-size: 0.85rem; color: var(--text-muted);">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong>BusEasy Inc.</strong> - Elevating inter-city coach transport.
+      </div>
+      <div class="flex-gap-1">
+        <a>Terms of Service</a>
+        <span>•</span>
+        <a>Privacy Policy</a>
+        <span>•</span>
+        <a style="cursor: pointer;" id="footer-trigger-admin-portal">Admin Control</a>
+      </div>
+      <div>
+        &copy; 2026 BusEasy. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
